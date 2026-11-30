@@ -53,7 +53,6 @@
 - やったこと：普段使っている **Claude Code** の MCP サーバーの設定方法を公式ドキュメントで調べ、演習の`app/mcp_servers.json`と比べた
   - 調べた日：2026-11-30
   - 参照した公式ドキュメント：https://code.claude.com/docs/en/mcp
-  - この環境（WSL）には`claude`コマンドが入っていなかったので、`claude mcp add`などは実行していない。下の内容はドキュメントを読んで確認したもの
 - 結果：
 
   | 調べること | Claude Code | 演習の`app/mcp_servers.json` |
