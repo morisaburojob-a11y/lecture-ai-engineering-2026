@@ -35,6 +35,18 @@ def test_citation_rule():
     assert not gate.check_answer("（第3回・PDF p.12）", searched, [], 2, pages)["expected_lecture"]
 
 
+def test_cited_pages_rule():
+    """出典に書いたページが、検索で取得したページにすべて含まれるときだけ合格にする。"""
+    searched, pages = ["search_materials"], {(2, 51), (2, 52)}
+    assert gate.check_answer("固定します（第2回・PDF p.52）", searched, [], 2, pages)["cited_pages_retrieved"]
+    assert gate.check_answer("第2回・PDF p.51, p.52 を参照", searched, [], 2, pages)["cited_pages_retrieved"]
+    assert not gate.check_answer("固定します（第2回・PDF p.99）", searched, [], 2, pages)["cited_pages_retrieved"]
+    assert not gate.check_answer("第2回・PDF p.52, p.53 を参照", searched, [], 2, pages)["cited_pages_retrieved"]
+    assert not gate.check_answer("（第3回・PDF p.52）", searched, [], 2, pages)["cited_pages_retrieved"]
+    assert not gate.check_answer("固定します。", searched, [], 2, pages)["cited_pages_retrieved"]
+    assert gate.cited_pages_of("第2回・PDF p.51-53") == {(2, 51), (2, 52), (2, 53)}
+
+
 def test_case_passes_with_citation(monkeypatch):
     monkeypatch.setattr("app.retrieval.search", lambda *args, **kwargs: [HIT])
     r = gate.run_case(agent_module.agent, CASE, fake_model("元の重みは固定します（第2回・PDF p.52）"))
